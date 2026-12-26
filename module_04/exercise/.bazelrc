@@ -1,0 +1,12 @@
+common --java_language_version=21
+common --java_runtime_version=remotejdk_21
+common --tool_java_language_version=21
+common --tool_java_runtime_version=remotejdk_21
+
+# The JUnit 5 runner in contrib_rules_jvm looks up the machine's name for the XML report;
+# inside the sandbox it cannot find it and waits 5 s per test. With HOSTNAME set it does not look.
+test --test_env=HOSTNAME=localhost
+
+# Lombok generates methods that other targets use. With header compilation, Bazel compiles the
+# dependents against a summary made without running Lombok, and they cannot find them.
+build --nojava_header_compilation
